@@ -1,0 +1,26 @@
+
+services:
+  rag-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: rag-document-assistant-api
+
+    env_file:
+      - .env
+
+    ports:
+      - "8000:8000"
+
+    volumes:
+      - chroma_data:/app/data/chroma
+      - uploaded_documents:/app/data/documents
+      - embedding_cache:/app/.cache/huggingface
+
+    restart: unless-stopped
+
+volumes:
+  chroma_data:
+  uploaded_documents:
+  embedding_cache:
